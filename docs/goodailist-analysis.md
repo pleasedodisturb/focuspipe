@@ -86,11 +86,11 @@ These deliver immediate value with minimal setup (drop-in or single weekend).
 
 ### Browser Use — AI Browser Automation for hawker + CareerOS
 - **GitHub:** https://github.com/browser-use/browser-use
-- **Stars:** ~50K+ | **License:** MIT
+- **Stars:** ~108K | **License:** MIT
 
-**What it does:** Python library for AI-driven browser automation. An AI agent that uses a web browser like a human — opening pages, clicking buttons, typing, filling forms. Supports OpenAI, Anthropic, Google, and local models via Ollama. MCP server support. Playwright-based.
+**What it does:** Python library for AI-driven browser automation — the fastest-growing repo in this category. An AI agent that uses a web browser like a human: opening pages, clicking buttons, typing, filling forms. Supports OpenAI, Anthropic, Google, and local models via Ollama. MCP server support. Playwright-based. #1 on the Odysseys browser automation benchmark.
 
-**Why it's relevant:** hawker: automate marketplace interactions — listing items, responding to buyers, checking competitor prices. CareerOS: automate job applications, fill out forms, submit resumes. It's Playwright-based (your stack), MIT-licensed, and works with Claude.
+**Why it's relevant:** hawker: automate marketplace interactions — listing items, responding to buyers, checking competitor prices. CareerOS: automate job applications, fill out forms, submit resumes. It's Playwright-based (your stack), MIT-licensed, works with Claude, and has exploded in adoption (108K stars). The MCP server means Claude Code can drive it natively.
 
 **Integration effort:** Weekend project. `pip install browser-use`. Playwright-based.
 
@@ -123,6 +123,34 @@ These deliver immediate value with minimal setup (drop-in or single weekend).
 **Integration effort:** Weekend project. Docker Compose setup. JSON API endpoint.
 
 **Concerns:** Self-hosted instance with one user may be fingerprinted by upstream engines. Consider using public instances for mixed traffic.
+
+---
+
+### MCP Ecosystem — Native Tool Integration for Claude Code
+- **GitHub:** https://github.com/modelcontextprotocol/servers
+- **Stars:** ~83K (official repo) | **License:** MIT
+
+**What it does:** Anthropic's Model Context Protocol — the standard for connecting AI assistants to external tools and data. The official servers repo provides reference implementations. The ecosystem has exploded: 20,000+ community servers, 97M+ SDK downloads/month. Browser automation servers (Playwright, Puppeteer) are among the most popular.
+
+**Why it's relevant:** You're a heavy Claude Code user. MCP is the native integration layer for everything you build. focuspipe can expose its data as an MCP server for Claude to query. hawker and CareerOS can consume MCP servers for their tool integrations. Screenpipe, Firecrawl, Docling, and Mem0 all have MCP servers already. This is the glue layer.
+
+**Integration effort:** Drop-in. You're already using MCP. Build MCP servers for your own tools to make them Claude-queryable.
+
+**Concerns:** None. This is your native ecosystem.
+
+---
+
+### Pydantic AI — Type-Safe Structured LLM Outputs
+- **GitHub:** https://github.com/pydantic/pydantic-ai
+- **Stars:** ~19K | **License:** MIT
+
+**What it does:** Agent framework built on Pydantic for type-safe, validated LLM interactions. Ensures structured outputs conform to Pydantic schemas. Supports OpenAI, Anthropic, Google, Groq, Mistral, Ollama. By the Pydantic team.
+
+**Why it's relevant:** Every project needs structured data extraction from LLMs — job descriptions into structured fields (CareerOS), product listings into structured data (hawker), focus sessions into typed events (focuspipe). Pydantic AI gives you validated, typed outputs with automatic retries. If you're already using Pydantic, this is a natural fit.
+
+**Integration effort:** Drop-in. `pip install pydantic-ai`. Works with your existing Pydantic models.
+
+**Concerns:** None. MIT license, Pydantic team backing, production-grade.
 
 ---
 
@@ -216,6 +244,20 @@ Not ready for production or needs evaluation, but promising.
 
 ---
 
+### DSPy — Programming (Not Prompting) LLMs
+- **GitHub:** https://github.com/stanfordnlp/dspy
+- **Stars:** ~39K | **License:** MIT
+
+**What it does:** Stanford NLP's framework for programming language models instead of prompting them. Compiles declarative LM calls into optimized pipelines. Replaces manual prompt engineering with composable, optimizable modules.
+
+**Why it's relevant:** Represents a paradigm shift. Instead of crafting prompts for each LLM task in focuspipe/hawker/CareerOS, you'd define what you want programmatically and let DSPy optimize the prompts automatically. This is especially powerful when switching between models (Claude for complex tasks, local models for simple ones) — DSPy can optimize prompts per model.
+
+**Why watch, not integrate:** Still evolving quickly. The mental model is different from standard prompt engineering. Worth learning and experimenting with, but don't rewrite existing working prompts. Adopt for new, complex LLM pipelines.
+
+**Integration effort:** Weekend project to learn. Gradual adoption possible.
+
+---
+
 ### Docling — Advanced Document Parsing
 - **GitHub:** https://github.com/DS4SD/docling
 - **Stars:** ~45K | **License:** MIT
@@ -252,7 +294,7 @@ Not ready for production or needs evaluation, but promising.
 | Component | Repo | Role | Stars |
 |-----------|------|------|-------|
 | Web scraping | [Crawl4AI](https://github.com/unclecode/crawl4ai) | Scrape marketplace listings, pricing data | ~49K |
-| Browser automation | [Browser Use](https://github.com/browser-use/browser-use) | Automate listing creation, buyer responses | ~50K |
+| Browser automation | [Browser Use](https://github.com/browser-use/browser-use) | Automate listing creation, buyer responses | ~108K |
 | Workflow orchestration | [Trigger.dev](https://github.com/triggerdotdev/trigger.dev) or [n8n](https://github.com/n8n-io/n8n) | Durable monitoring jobs, scheduled scraping | ~15K / ~60K |
 | Private search | [SearXNG](https://github.com/searxng/searxng) | Product research without tracking | ~29K |
 | AI memory | [Mem0](https://github.com/mem0ai/mem0) | Remember pricing patterns, buyer preferences | ~25K |
@@ -268,7 +310,7 @@ Not ready for production or needs evaluation, but promising.
 |-----------|------|------|-------|
 | Job scraping | [JobSpy](https://github.com/speedyapply/JobSpy) | Unified scraper for LinkedIn, Indeed, Glassdoor, etc. | ~10K |
 | Web scraping | [Crawl4AI](https://github.com/unclecode/crawl4ai) | Scrape company pages, salary data | ~49K |
-| Browser automation | [Browser Use](https://github.com/browser-use/browser-use) | Automate applications, fill forms | ~50K |
+| Browser automation | [Browser Use](https://github.com/browser-use/browser-use) | Automate applications, fill forms | ~108K |
 | Resume builder | [Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume) | Generate/tailor resumes per application | ~30K |
 | Resume matching | [Resume Matcher](https://github.com/srbhr/resume-matcher) | Score resume-to-job fit | ~5K |
 | AI memory | [Mem0](https://github.com/mem0ai/mem0) | Remember preferences, past apps, interview notes | ~25K |
@@ -345,7 +387,7 @@ These are popular repos that are NOT relevant to your setup.
 | **insightface** | ~25K | Face analysis. Not relevant unless hawker needs product image analysis. |
 | **CAMEL** | ~6.5K | Research-oriented multi-agent framework. Too academic, not practical for shipping products. |
 | **SuperAGI** | ~16K | Autonomous agent framework. Overlaps with Claude Code. Development pace slowed. |
-| **AutoGPT** | ~174K | The original autonomous agent. Pivot to platform play. You have Claude Code. |
+| **AutoGPT** | ~185K | The original autonomous agent. Pivot to platform play. Stars from 2023 hype, not current usage. You have Claude Code. |
 | **Milvus** | ~32K | Billion-scale vector DB. Massive overkill for solo developer. Use ChromaDB or pgvector. |
 | **Weaviate** | ~12K | Vector DB with GraphQL. Overkill. pgvector covers your needs inside Postgres. |
 | **FAISS** | ~34K | Library-only vector search. Good for ML pipelines, overkill for your use case. pgvector is simpler. |
@@ -362,6 +404,15 @@ These are popular repos that are NOT relevant to your setup.
 | **Hoppscotch** | ~70K | API testing tool. Nice but not AI-related, and you likely already have tools for this. |
 | **Open Interpreter** | ~68K | Terminal coding agent. You already have Claude Code. Redundant. |
 | **LocalSend** | ~40K | File sharing. Nice utility but you already have Syncthing for sync. |
+| **Continue.dev** | ~36K | **DEAD.** Repository archived, read-only. Was the leading open-source Copilot alternative. No longer maintained. |
+| **BabyAGI** | ~20K+ | **ARCHIVED.** Historical significance — pioneered the autonomous agent loop — but no longer maintained. |
+| **AgentGPT** | ~34K | Browser-based agent builder. Last push April 2025. Likely maintenance mode. |
+| **MetaGPT** | ~47K | Academic multi-agent framework (software company metaphor). Interesting research but too academic for shipping products. |
+| **Semantic Kernel** | ~29K | Microsoft's AI orchestration. C#-first, enterprise-focused. Wrong ecosystem for your Python/TS stack. |
+| **Langflow** | ~73K | Visual drag-and-drop LLM builder. Redundant if you're using Claude Code for development. Visual builders add overhead for code-first developers. |
+| **Aider** | ~50K | AI pair programming CLI. Development slowed (last feature release Aug 2025). You have Claude Code. |
+| **Skyvern** | ~22K | AI browser automation with computer vision. AGPL license is problematic. Browser Use is simpler and MIT-licensed. |
+| **E2B** | ~14K | Cloud sandboxes for AI agents. Good for SaaS products, unnecessary for local-first development. |
 
 ---
 
@@ -371,19 +422,22 @@ These are popular repos that are NOT relevant to your setup.
 1. **MarkItDown** — `pip install 'markitdown[all]'` — universal doc converter for all projects
 2. **JobSpy** — `pip install python-jobspy` — CareerOS job scraping layer
 3. **Crawl4AI** — `pip install crawl4ai` — hawker/CareerOS web scraping
+4. **Pydantic AI** — `pip install pydantic-ai` — structured LLM outputs for all projects
 
 ### This Month (Weekend projects)
-4. **ActivityWatch** — Install + write focuspipe integration to consume its REST API
-5. **Mem0** — `pip install mem0ai` — shared memory layer across all projects
-6. **Browser Use** — `pip install browser-use` — automation layer for hawker + CareerOS
-7. **LiteLLM** — `pip install litellm` — unified LLM routing, spend tracking
-8. **SearXNG** — Docker Compose — private search API for all projects
+5. **ActivityWatch** — Install + write focuspipe integration to consume its REST API
+6. **Mem0** — `pip install mem0ai` — shared memory layer across all projects
+7. **Browser Use** — `pip install browser-use` — automation layer for hawker + CareerOS
+8. **LiteLLM** — `pip install litellm` — unified LLM routing, spend tracking
+9. **SearXNG** — Docker Compose — private search API for all projects
+10. **MCP servers** — Build MCP servers for focuspipe/hawker/CareerOS to make them Claude-queryable
 
 ### Next Quarter (Larger integrations)
-9. **Trigger.dev** or **n8n** — workflow orchestration for durable background jobs
-10. **Reactive Resume** — CareerOS resume generation/tailoring
-11. **Screenpipe** — Evaluate for focuspipe rich context (license permitting)
-12. **Ollama** — local LLM inference for privacy-sensitive classification tasks
+11. **Trigger.dev** or **n8n** — workflow orchestration for durable background jobs
+12. **Reactive Resume** — CareerOS resume generation/tailoring
+13. **Screenpipe** — Evaluate for focuspipe rich context (license permitting)
+14. **Ollama** — local LLM inference for privacy-sensitive classification tasks
+15. **DSPy** — Experiment with programmatic prompt optimization for complex pipelines
 
 ---
 
